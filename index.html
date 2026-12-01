@@ -99,7 +99,7 @@ header{position:relative;overflow:hidden;min-height:196px;display:flex;align-ite
   <div class="tabs" id="tabs" role="tablist" aria-label="Sources"></div>
   <div class="bar2">
     <div class="seg" role="group" aria-label="Mode">
-      <button id="mCards" aria-pressed="true">Flashcards</button><button id="mRead" aria-pressed="false">Read all</button>
+      <button id="mRead" aria-pressed="true">Read all</button><button id="mCards" aria-pressed="false">Flashcards</button>
     </div>
     <span id="cardOpts">
       <label class="chk"><input type="checkbox" id="oRef"> Front shows reference only</label>
@@ -122,7 +122,7 @@ const ALL=S.flatMap(s=>s.v);const UNI=ALL.filter(v=>!v.same&&!v.nv);
 let known={};
 try{known=JSON.parse(localStorage.getItem('sm-known')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('sm-known',JSON.stringify(known))}catch(e){}};
-const st={tab:-1,mode:'cards',deck:[],i:0,flip:false,g:null};
+const st={tab:-1,mode:'read',deck:[],i:0,flip:false,g:null};
 try{const t=+localStorage.getItem('sm-tab');if(t>=-1&&t<S.length)st.tab=t}catch(e){}
 const $=id=>document.getElementById(id);
 const pool=()=>{let p=st.tab<0?ALL:S[st.tab].v;if(st.tab>=0&&st.g)p=p.filter(v=>v.g===st.g);return p};
