@@ -155,7 +155,7 @@ function title(){
 }
 const skHTML=v=>{if($('oWW').checked||!v.w)return esc(v.v);let i=0;return v.v.split('\n').map(l=>{const n=l.split(' ').filter(Boolean).length;const seg=v.w.slice(i,i+n);i+=n;return `<span class="wl">${seg.map(([w,g])=>`<span class="ww"><i>${esc(w)}</i>${g?`<small>(${esc(g)})</small>`:''}</span>`).join('')}</span>`}).join('')};
 function refLine(v){
-  return `<div class="ref"><span>${esc(v.r)}</span>${v.c>1?`<span class="x">in ${v.c} notes</span>`:''}${st.tab<0?`<span class="x">· ${esc(S[v.s].n)}</span>`:''}${known[v.id]?'<span class="k">✓ learned</span>':''}</div>`;
+  return `<div class="ref"><span>${esc(v.r)}</span>${st.tab<0?`<span class="x">· ${esc(S[v.s].n)}</span>`:''}${known[v.id]?'<span class="k">✓ learned</span>':''}</div>`;
 }
 function renderCards(){
   const m=$('main');
@@ -178,7 +178,7 @@ function renderRead(){
   const q=fold($('q').value.trim()),hide=$('oHide').checked&&!(st.tab>=0&&S[st.tab].ro);
   const list=pool().filter(v=>!q||fold(v.r+' '+v.v+' '+v.t).includes(q));
   let lastG=null;
-  $('main').innerHTML=title()+(list.length?`<div class="list">${list.map(v=>`${(!st.g&&v.g&&v.g!==lastG)?`<h3 class="dayh">${esc(lastG=v.g)}</h3>`:''}<article class="vc${known[v.id]?' known':''}"><div class="ref"><span>${esc(v.r)}</span>${v.c>1?`<span class="x">in ${v.c} notes</span>`:''}${st.tab<0?`<span class="x">· ${esc(S[v.s].n)}</span>`:''}<button class="mk" data-id="${esc(v.id)}">${known[v.id]?'✓ Learned':'Mark learned'}</button></div><p class="sk${$('oWW').checked||!v.w?'':' wwon'}">${skHTML(v)}</p><p class="tr${hide?' hid':''}" title="${hide?'Tap to reveal':''}">${esc(v.t)}</p></article>`).join('')}</div>`:`<div class="empty">No verses match “${esc(q)}”.</div>`);
+  $('main').innerHTML=title()+(list.length?`<div class="list">${list.map(v=>`${(!st.g&&v.g&&v.g!==lastG)?`<h3 class="dayh">${esc(lastG=v.g)}</h3>`:''}<article class="vc${known[v.id]?' known':''}"><div class="ref"><span>${esc(v.r)}</span>${st.tab<0?`<span class="x">· ${esc(S[v.s].n)}</span>`:''}<button class="mk" data-id="${esc(v.id)}">${known[v.id]?'✓ Learned':'Mark learned'}</button></div><p class="sk${$('oWW').checked||!v.w?'':' wwon'}">${skHTML(v)}</p><p class="tr${hide?' hid':''}" title="${hide?'Tap to reveal':''}">${esc(v.t)}</p></article>`).join('')}</div>`:`<div class="empty">No verses match “${esc(q)}”.</div>`);
 }
 function render(){
   const ro=st.tab>=0&&!!S[st.tab].ro;
